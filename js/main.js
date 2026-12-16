@@ -411,9 +411,11 @@ btnClear.addEventListener('click', () => {
 });
 
 /* ---------------- 主循环 ---------------- */
-try {
-  new EventSource('/__events');
-} catch {}
+if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+  try {
+    new EventSource('/__events');
+  } catch {}
+}
 
 let lastTime = performance.now();
 let elapsed = 0;
