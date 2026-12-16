@@ -23,6 +23,7 @@
 
 ## 手势流体 · 运行方法
 
+- 在线体验（分享给别人用这个）：**https://ywaiiii.github.io/Gesturefluid/** —— 打开网页点「开启摄像头，开始」即可；每次 push 到 `main` 会自动重新部署（`.github/workflows/deploy-pages.yml`）
 - 最简单：双击桌面上的「手势流体」图标 —— 静默启动后台服务并自动打开页面；服务已在运行时只打开页面
 - 关闭所有页面后约 5 秒，后台服务会自动退出（下次双击桌面图标会重新拉起）
 - 后台服务已设置为开机静默自启；不想要时，删除启动文件夹（Win+R → `shell:startup`）里的 `GestureFluidServer.lnk`
