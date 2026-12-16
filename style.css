@@ -28,6 +28,7 @@ html, body {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: block;
   touch-action: none;
   cursor: crosshair;
@@ -410,7 +411,7 @@ html, body {
 @media (max-width: 720px) {
   .hud { padding: 14px 14px; gap: 10px; }
   .brand em { display: none; }
-  .hints { bottom: 14px; gap: 6px; }
+  .hints { left: 14px; transform: none; bottom: 14px; gap: 6px; flex-direction: column; align-items: flex-start; max-width: calc(100vw - 160px); }
   .hints span { font-size: 11.5px; padding: 6px 11px 6px 6px; }
-  .pip { width: 118px; right: 14px; bottom: 70px; }
+  .pip { width: 118px; right: 14px; bottom: 14px; }
 }
