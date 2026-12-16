@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>手势流体 · Gesture Fluid</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237de8ff'/%3E%3Cstop offset='.55' stop-color='%239a8bff'/%3E%3Cstop offset='1' stop-color='%23ff8fc4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fluid"></canvas>
+
+  <header class="hud">
+    <div class="brand"><span class="brand-mark"></span>手势流体<em>GESTURE FLUID</em></div>
+    <div class="status" id="status" data-mode="idle">
+      <span class="status-dot"></span><span id="statusText">待机 · 点击下方按钮开始</span>
+    </div>
+    <div class="hud-actions">
+      <button id="btnCam" class="ghost-btn" hidden>开启摄像头</button>
+      <button id="btnClear" class="ghost-btn">清屏</button>
+    </div>
+  </header>
+
+  <div class="hints" id="hints">
+    <span><b>01</b>食指移动 · 搅动流体</span>
+    <span><b>02</b>拇指食指捏合 · 喷发颜色</span>
+    <span><b>03</b>拖动 / 点击 · 鼠标也能玩</span>
+  </div>
+
+  <div class="pip" id="pip">
+    <video id="video" playsinline muted></video>
+    <span class="pip-tag">CAM</span>
+  </div>
+
+  <div id="cursors"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <p class="kicker">COMPUTER VISION · INTERACTIVE FLUID</p>
+      <h1>手势流体</h1>
+      <p class="lead">举起手，搅动空气。<br>屏幕里的液体，会跟着你的指尖流动、卷起漩涡。</p>
+      <div class="intro-actions">
+        <button class="btn primary" id="btnStartCam">开启摄像头，开始</button>
+        <button class="btn ghost" id="btnStartMouse">先用鼠标玩</button>
+      </div>
+      <p class="fineprint">画面只在你的浏览器本地处理，不会上传任何数据</p>
+    </div>
+  </div>
+
+  <div class="fatal" id="fatal" hidden>
+    <div>
+      <h2>无法启动 WebGL2</h2>
+      <p id="fatalMsg">请使用较新的 Chrome / Edge / Firefox 桌面浏览器打开，并确认显卡加速已开启。</p>
+    </div>
+  </div>
+
+  <div class="file-notice" id="fileNotice" hidden>
+    <div class="file-notice-card">
+      <p class="kicker">GESTURE FLUID</p>
+      <h2>请通过本地服务器打开</h2>
+      <p>你是直接双击打开的 <code>index.html</code>。浏览器会拦截 <code>file://</code> 页面上的脚本模块和摄像头权限，所以页面无法交互。</p>
+      <ol>
+        <li>双击桌面上的 <strong>手势流体</strong> 图标（后台服务会自动启动并打开页面）</li>
+        <li>或者回到 <code>Computer View</code> 文件夹，打开 <code>scripts</code> 文件夹双击 <strong>start.bat</strong></li>
+      </ol>
+      <p class="fineprint">如果双击后没有反应：在文件夹空白处按住 Shift 右键 →「在此处打开终端」，输入 <code>node server.mjs</code> 回车，把看到的提示发给我。</p>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    if (location.protocol !== 'file:') return;
+    var ports = [8123, 8124, 8125, 8126, 8127];
+    var probes = ports.map(function (port) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 1200) : 0;
+      var opts = { cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+      return fetch('http://127.0.0.1:' + port + '/__ping', opts)
+        .then(function (res) { clearTimeout(timer); return res.ok ? port : null; })
+        .catch(function () { clearTimeout(timer); return null; });
+    });
+    Promise.all(probes).then(function (results) {
+      var okPort = results.filter(function (p) { return p; })[0];
+      if (okPort) { location.replace('http://localhost:' + okPort + '/'); return; }
+      var notice = document.getElementById('fileNotice');
+      if (notice) notice.hidden = false;
+    });
+  })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
